@@ -65,7 +65,7 @@ module Orgs
     org_and_account_map = account_map # .dup
     org.list_organizational_units_for_parent(parent_id: parent_id).each do |response|
       response.organizational_units.each do |ou|
-        puts "#{'  ' * level}#{ou.id} - #{ou.name}"
+        # puts "#{'  ' * level}#{ou.id} - #{ou.name}"
         deep_name = name ? "#{name}/#{ou.name}" : ou.name
         org_and_account_map.merge!(list_org_units_and_accounts(account_map, ou.id, deep_name, level + 1))
       end
@@ -77,7 +77,7 @@ module Orgs
           org_unit_id: parent_id,
           org_unit_name: name
         )
-        puts "#{'  ' * level}#{account.id} - #{account.name} - #{account.email} - #{account.status}"
+        # puts "#{'  ' * level}#{account.id} - #{account.name} - #{account.email} - #{account.status}"
       end
     end
 
